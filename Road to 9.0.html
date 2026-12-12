@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Road to 9.0</title>
+<meta name="claude:search" content="Road to 9.0 is an IELTS and Multilevel (CEFR) study app. It has a home dashboard with a band-score road, curated IELTS and Multilevel materials, a daily homework checklist with streak, a podcast listening list with word notes, and a typing speed trainer. Warm sand and walnut look, works full-screen on tablets. Similar to a study planner.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2e1d14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Road to 9.0">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4e9d6;--card:#fbf5e9;--ink:#2e1d14;--mut:#7a6552;--line:#e2d2b6;--acc:#d9891a;--acc2:#8a3b2a;--ok:#4d7a3a;--side:#2e1d14;--sideink:#f4e9d6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d130d;--card:#2a1c13;--ink:#f4e9d6;--mut:#b49c82;--line:#43301f;--acc:#f0a63a;--acc2:#e08a6c;--ok:#8fbf6f;--side:#140c07;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d130d;--card:#2a1c13;--ink:#f4e9d6;--mut:#b49c82;--line:#43301f;--acc:#f0a63a;--acc2:#e08a6c;--ok:#8fbf6f;--side:#140c07;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;font-weight:700;letter-spacing:-.01em}
+a{color:var(--acc2)}
+#app{display:flex;height:100%;min-height:100vh}
+nav{width:210px;background:var(--side);color:var(--sideink);padding:24px 14px;display:flex;flex-direction:column;gap:6px;flex:none}
+.logo{font:700 26px Fraunces,serif;padding:0 10px 18px;line-height:1.1}.logo b{color:var(--acc)}
+nav button{all:unset;cursor:pointer;padding:12px 14px;border-radius:12px;display:flex;gap:12px;align-items:center;font-weight:500;opacity:.75}
+nav button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+nav button.on{background:var(--acc);color:#2e1d14;opacity:1}
+main{flex:1;overflow:auto;padding:28px clamp(16px,4vw,44px) 60px}
+section{display:none;max-width:920px;margin:0 auto}section.on{display:block}
+h2{font-size:clamp(26px,4vw,38px);margin-bottom:4px}.sub{color:var(--mut);margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.grid .card{margin:0}
+.btn{all:unset;cursor:pointer;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.pill{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:14px}
+.pill.on{background:var(--acc);border-color:var(--acc);color:#2e1d14}
+.road{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat b{font:700 30px Fraunces,serif;display:block;line-height:1.1}.stat span{color:var(--mut);font-size:14px}
+.res{display:block;text-decoration:none;color:inherit;padding:12px 0;border-top:1px solid var(--line)}
+.res:first-of-type{border-top:0}.res b{display:block}.res small{color:var(--mut)}
+.tag{font-size:12px;font-weight:600;background:var(--line);padding:2px 9px;border-radius:999px;margin-left:6px}
+.chk{display:flex;gap:14px;align-items:center;padding:14px 4px;border-top:1px solid var(--line);cursor:pointer;min-height:56px}
+.chk:first-child{border-top:0}
+.box{width:28px;height:28px;border-radius:9px;border:2px solid var(--acc);flex:none;display:grid;place-items:center;color:transparent;font-weight:700}
+.chk.done .box{background:var(--ok);border-color:var(--ok);color:#fff}.chk.done span{text-decoration:line-through;color:var(--mut)}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+#tt{font:500 22px/1.8 Fraunces,serif;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:12px;user-select:none}
+#tt .c{color:var(--ok)}#tt .w{color:#fff;background:var(--acc2);border-radius:3px}#tt .n{background:var(--acc);color:#2e1d14;border-radius:3px}
+.words li{padding:6px 0;border-top:1px solid var(--line);list-style:none}.words{padding:0;margin:10px 0 0}
+@media (max-width:760px){#app{flex-direction:column-reverse}nav{width:100%;flex-direction:row;padding:8px;justify-content:space-around;gap:2px}.logo{display:none}nav button{flex-direction:column;gap:2px;font-size:11px;padding:8px 6px;text-align:center}main{padding-top:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<nav id="nav">
+<div class="logo">Road to <b>9.0</b></div>
+<button data-v="home" class="on"><span>🏠</span>Bosh sahifa</button>
+<button data-v="mat"><span>📚</span>Materiallar</button>
+<button data-v="hw"><span>✅</span>Uy vazifa</button>
+<button data-v="pod"><span>🎧</span>Podcast</button>
+<button data-v="typ"><span>⌨️</span>Typing</button>
+</nav>
+<main>
+
+<section id="home" class="on">
+<h2>Salom, Bohodir 👋</h2>
+<p class="sub">Har kuni bitta qadam. Yo'l 9.0 ga qarab boradi.</p>
+<div class="card">
+<svg class="road" viewBox="0 0 640 150" aria-label="Band yo'li">
+<path id="rp" d="M20 120 C140 120 140 40 260 60 S420 130 520 70 S600 30 620 30" fill="none" stroke="var(--line)" stroke-width="12" stroke-linecap="round"/>
+<path d="M20 120 C140 120 140 40 260 60 S420 130 520 70 S600 30 620 30" fill="none" stroke="var(--card)" stroke-width="2" stroke-dasharray="3 12" stroke-linecap="round"/>
+<g id="ms"></g>
+</svg>
+<div class="row" style="margin-top:8px">
+<label style="flex:1;min-width:140px">Hozirgi daraja<select id="cur"></select></label>
+<label style="flex:1;min-width:140px">Maqsad band<select id="tgt"></select></label>
+<label style="flex:1;min-width:160px">Imtihon sanasi<input type="date" id="exam"></label>
+</div>
+</div>
+<div class="stats">
+<div class="stat"><b id="sDays">–</b><span>imtihongacha kun</span></div>
+<div class="stat"><b id="sStreak">0</b><span>kunlik streak</span></div>
+<div class="stat"><b id="sToday">0/0</b><span>bugungi vazifalar</span></div>
+<div class="stat"><b id="sBest">0</b><span>eng yaxshi WPM</span></div>
+</div>
+<div class="card"><h3>Band ballar nimani bildiradi</h3>
+<p class="sub" style="margin:8px 0 0">IELTS 4 qismdan iborat: Listening, Reading, Writing, Speaking. Umumiy band — to'rt bahoning o'rtachasi, 0.5 ga yaxlitlanadi. Maqsadingiz 9.0 bo'lsa, avval 6.5 → 7.5 → 8.5 pog'onalaridan o'ting: har pog'onada xatolar turi o'zgaradi.</p></div>
+</section>
+
+<section id="mat">
+<h2>Materiallar</h2>
+<p class="sub">Rasmiy va ishonchli manbalarga tayyor havolalar. Bosing — yangi oynada ochiladi.</p>
+<div class="pills" id="mt"></div>
+<div id="mbody"></div>
+</section>
+
+<section id="hw">
+<h2>Kundalik uy vazifa</h2>
+<p class="sub" id="hwDate"></p>
+<div class="card"><div class="bar"><i id="hwBar" style="width:0"></i></div><p id="hwTxt" class="sub" style="margin:8px 0 0"></p></div>
+<div class="card" id="hwList"></div>
+<div class="row"><input id="hwNew" placeholder="O'z vazifangizni qo'shing" style="flex:1;min-width:200px"><button class="btn" id="hwAdd">Qo'shish</button><button class="btn alt" id="hwReset">Bugunni tozalash</button></div>
+</section>
+
+<section id="pod">
+<h2>Podcast</h2>
+<p class="sub">Kuniga 15 daqiqa tinglang, 3 ta yangi so'z yozib boring.</p>
+<div class="card" id="pl"></div>
+<div class="card"><h3>So'zlar daftarim</h3>
+<div class="row" style="margin-top:10px"><input id="w1" placeholder="So'z (masalan: resilient)" style="flex:1;min-width:150px"><input id="w2" placeholder="Tarjima (chidamli)" style="flex:1;min-width:150px"><button class="btn" id="wAdd">Saqlash</button></div>
+<ul class="words" id="wl"></ul></div>
+</section>
+
+<section id="typ">
+<h2>Typing</h2>
+<p class="sub">60 soniya. Writing Task uchun tez va aniq yozish kerak: 250 so'zni 40 daqiqada yozish uchun taxminan 25+ WPM yetadi.</p>
+<div id="tt" aria-live="off"></div>
+<textarea id="ti" rows="2" placeholder="Yozishni boshlang — taymer birinchi harfda ishga tushadi" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+<div class="stats"><div class="stat"><b id="tT">60</b><span>soniya</span></div><div class="stat"><b id="tW">0</b><span>WPM</span></div><div class="stat"><b id="tA">100%</b><span>aniqlik</span></div></div>
+<button class="btn" id="tNew">Yangi matn</button>
+</section>
+
+</main>
+</div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var mem={};
+function get(k,d){try{var v=localStorage.getItem('r9:'+k);return v?JSON.parse(v):d}catch(e){return k in mem?mem[k]:d}}
+function set(k,v){mem[k]=v;try{localStorage.setItem('r9:'+k,JSON.stringify(v))}catch(e){}}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+
+/* install as app: inline manifest */
+try{var ic="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#2e1d14"/><text x="256" y="300" font-family="Georgia" font-size="190" font-weight="700" fill="#f0a63a" text-anchor="middle">9.0</text><path d="M110 400 C200 400 200 340 290 350 S400 400 410 340" stroke="#f4e9d6" stroke-width="14" fill="none" stroke-linecap="round"/></svg>');
+var m={name:"Road to 9.0",short_name:"Road to 9.0",display:"standalone",orientation:"any",background_color:"#2e1d14",theme_color:"#2e1d14",start_url:location.href,icons:[{src:ic,sizes:"512x512",type:"image/svg+xml",purpose:"any"}]};
+var l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m));document.head.appendChild(l);
+var a=document.createElement('link');a.rel='apple-touch-icon';a.href=ic;document.head.appendChild(a)}catch(e){}
+
+/* nav */
+function show(v){$$('section').forEach(function(s){s.classList.toggle('on',s.id===v)});$$('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});$('main').scrollTop=0;try{history.replaceState(null,'','#'+v)}catch(e){}}
+$$('nav button').forEach(function(b){b.onclick=function(){show(b.dataset.v)}});
+var h=location.hash.slice(1);if(h&&$('#'+h))show(h);
+
+/* HOME */
+var bands=[];for(var b=4;b<=9;b+=.5)bands.push(b.toFixed(1));
+function fill(sel,key,def){sel.innerHTML=bands.map(function(x){return '<option>'+x+'</option>'}).join('');sel.value=get(key,def);sel.onchange=function(){set(key,sel.value);road();}}
+fill($('#cur'),'cur','5.5');fill($('#tgt'),'tgt','9.0');
+$('#exam').value=get('exam','');$('#exam').onchange=function(){set('exam',this.value);stats()};
+function road(){var c=+$('#cur').value,t=+$('#tgt').value,p=$('#rp'),L=p.getTotalLength(),g='';
+for(var x=5;x<=9;x+=1){var pt=p.getPointAtLength(L*(x-4)/5);var on=x<=t;g+='<circle cx="'+pt.x+'" cy="'+pt.y+'" r="'+(x===9?15:11)+'" fill="'+(x<=c?'var(--ok)':on?'var(--acc)':'var(--line)')+'"/><text x="'+pt.x+'" y="'+(pt.y+4)+'" text-anchor="middle" font-size="'+(x===9?12:10)+'" font-weight="700" fill="#2e1d14">'+x+'</text>'}
+var me=p.getPointAtLength(L*Math.max(0,Math.min(1,(c-4)/5)));g+='<circle cx="'+me.x+'" cy="'+(me.y-26)+'" r="7" fill="var(--acc2)"/><path d="M'+me.x+' '+(me.y-19)+' l-5 -3 h10z" fill="var(--acc2)"/>';
+$('#ms').innerHTML=g}
+function streak(){var hist=get('hist',{}),n=0,d=new Date();var k=function(dt){return dt.getFullYear()+'-'+('0'+(dt.getMonth()+1)).slice(-2)+'-'+('0'+dt.getDate()).slice(-2)};
+if(!hist[k(d)])d.setDate(d.getDate()-1);while(hist[k(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function stats(){var e=get('exam','');$('#sDays').textContent=e?Math.max(0,Math.ceil((new Date(e)-new Date(today()))/864e5)):'–';
+$('#sStreak').textContent=streak();var t=hwState();$('#sToday').textContent=t.done+'/'+t.all;$('#sBest').textContent=get('best',0)}
+
+/* MATERIALS */
+var L=function(t,u,d,g){return {t:t,u:u,d:d,g:g}};
+var MAT={
+'IELTS':[
+['Listening',[L('IELTS.org — namunaviy savollar','https://ielts.org/take-a-test/preparation-resources/sample-test-questions','Rasmiy sample testlar va audio','Rasmiy'),L('British Council — IELTS tayyorgarlik','https://takeielts.britishcouncil.org/take-ielts/prepare','Bepul mashqlar, video darslar','Rasmiy'),L('IELTS Liz — Listening','https://ieltsliz.com/ielts-listening-lessons-tips/','Section 1–4 bo\'yicha darslar','Dars'),L('IELTS Online Tests','https://www.ieltsonlinetests.com','Onlayn mashq testlari','Test')]],
+['Reading',[L('IELTS Liz — Reading','https://ieltsliz.com/ielts-reading-lessons-and-tips/','True/False/Not Given, matching, headings','Dars'),L('IELTS Buddy — Reading','https://www.ieltsbuddy.com','Savol turlari va strategiyalar','Dars'),L('IELTS Advantage — Reading','https://ieltsadvantage.com','Aniq strategiyalar va mashqlar','Dars')]],
+['Writing',[L('IELTS Simon','https://www.ielts-simon.com','Task 1 va Task 2 model javoblar','Band 9'),L('IELTS Liz — Writing Task 2','https://ieltsliz.com/ielts-writing-task-2-lessons/','Essay turlari, struktura, namunalar','Dars'),L('IELTS.org — Band descriptors','https://ielts.org/about-ielts/ielts-scoring-in-detail','Baholash mezonlari (Task Achievement, Coherence, Lexis, Grammar)','Rasmiy')]],
+['Speaking',[L('IELTS Liz — Speaking','https://ieltsliz.com/ielts-speaking-lessons-and-tips/','Part 1, 2, 3 savol banki','Dars'),L('British Council — Speaking','https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests','Video namunalar','Rasmiy'),L('IELTS Advantage — Speaking','https://ieltsadvantage.com','Javob tuzilmasi va iboralar','Dars')]]
+],
+'Multilevel':[
+['A2 – B1 (poydevor)',[L('British Council LearnEnglish','https://learnenglish.britishcouncil.org','CEFR darajalari bo\'yicha mashqlar','Bepul'),L('BBC Learning English','https://www.bbc.co.uk/learningenglish','Grammatika, lug\'at, audio','Bepul'),L('Cambridge B1 Preliminary','https://www.cambridgeenglish.org/exams-and-tests/preliminary/preparation/','Rasmiy namunaviy testlar','Rasmiy')]],
+['B2 (o\'rta-yuqori)',[L('Cambridge B2 First','https://www.cambridgeenglish.org/exams-and-tests/first/preparation/','Reading, Listening, Writing namunalari','Rasmiy'),L('Cambridge English — Write & Improve','https://writeandimprove.com','Writing ni avtomatik baholash','Bepul'),L('BBC 6 Minute English','https://www.bbc.co.uk/learningenglish/english/features/6-minute-english','B2 listening uchun ajoyib','Audio')]],
+['C1 (yuqori)',[L('Cambridge C1 Advanced','https://www.cambridgeenglish.org/exams-and-tests/advanced/preparation/','Use of English, Reading, Writing','Rasmiy'),L('The Economist / BBC News','https://www.bbc.com/news','Murakkab matnlar bilan Reading','O\'qish'),L('TED Talks','https://www.ted.com/talks','C1 Listening va Speaking g\'oyalari','Video')]],
+['Rasmiy imtihon (O\'zbekiston)',[L('Milliy sertifikat — uzbmb.uz','https://uzbmb.uz','Ro\'yxatdan o\'tish va rasmiy ma\'lumot','Rasmiy')]]
+]};
+var mtab='IELTS';
+function mat(){$('#mt').innerHTML=Object.keys(MAT).map(function(k){return '<button class="pill'+(k===mtab?' on':'')+'" data-k="'+k+'">'+k+'</button>'}).join('');
+$$('#mt .pill').forEach(function(b){b.onclick=function(){mtab=b.dataset.k;mat()}});
+$('#mbody').innerHTML='<div class="grid">'+MAT[mtab].map(function(s){return '<div class="card"><h3>'+s[0]+'</h3><div style="margin-top:8px">'+s[1].map(function(r){return '<a class="res" target="_blank" rel="noopener" href="'+r.u+'"><b>'+r.t+'<span class="tag">'+r.g+'</span></b><small>'+r.d+'</small></a>'}).join('')+'</div></div>'}).join('')+'</div>'+
+(mtab==='Multilevel'?'<div class="card" style="margin-top:14px"><h3>Multilevel haqida</h3><p class="sub" style="margin:8px 0 0">Imtihon CEFR bo\'yicha 4 ko\'nikmani baholaydi: Listening, Reading, Writing, Speaking. Har kuni bir ko\'nikmani chuqur mashq qiling, haftada bir marta to\'liq sinov ishlang.</p></div>':'<div class="card" style="margin-top:14px"><h3>Haftalik reja</h3><p class="sub" style="margin:8px 0 0">Du–Chor: Listening + Reading. Pay: Writing Task 1. Juma: Writing Task 2. Shan: Speaking yozib olish. Yak: to\'liq sinov va xatolar tahlili.</p></div>')}
+
+/* HOMEWORK */
+var DEF=['Listening — 1 ta section (30 daq)','Reading — 1 ta passage (20 daq)','Writing — 1 ta task','Speaking — 5 daqiqa ovoz yozib olish','10 ta yangi so\'z yodlash','Podcast — 15 daqiqa','Typing — 5 daqiqa'];
+function hwData(){var d=get('hw',null);if(!d||d.date!==today()){var custom=get('custom',[]);d={date:today(),items:DEF.concat(custom).map(function(t){return {t:t,d:0}})};set('hw',d)}return d}
+function hwState(){var d=hwData();return {done:d.items.filter(function(i){return i.d}).length,all:d.items.length}}
+function hw(){var d=hwData();$('#hwDate').textContent=new Date().toLocaleDateString('uz-UZ',{weekday:'long',day:'numeric',month:'long'});
+$('#hwList').innerHTML=d.items.map(function(i,n){return '<div class="chk'+(i.d?' done':'')+'" data-n="'+n+'" role="checkbox" aria-checked="'+(!!i.d)+'" tabindex="0"><div class="box">✓</div><span>'+i.t.replace(/</g,'&lt;')+'</span></div>'}).join('');
+$$('.chk').forEach(function(c){var f=function(){var n=+c.dataset.n;d.items[n].d=d.items[n].d?0:1;set('hw',d);var h=get('hist',{});var s=hwState();if(s.done===s.all)h[today()]=1;else delete h[today()];set('hist',h);hw();stats()};c.onclick=f;c.onkeydown=function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();f()}}});
+var s=hwState();$('#hwBar').style.width=(s.all?s.done/s.all*100:0)+'%';$('#hwTxt').textContent=s.done===s.all&&s.all?'Ajoyib! Bugungi barcha vazifalar bajarildi. Streak davom etmoqda.':s.done+' / '+s.all+' bajarildi'}
+$('#hwAdd').onclick=function(){var v=$('#hwNew').value.trim();if(!v)return;var c=get('custom',[]);c.push(v);set('custom',c);var d=hwData();d.items.push({t:v,d:0});set('hw',d);$('#hwNew').value='';hw();stats()};
+$('#hwReset').onclick=function(){var d=hwData();d.items.forEach(function(i){i.d=0});set('hw',d);var h=get('hist',{});delete h[today()];set('hist',h);hw();stats()};
+
+/* PODCAST */
+var POD=[['BBC 6 Minute English','https://www.bbc.co.uk/learningenglish/english/features/6-minute-english','B1–B2 · 6 daq · transkript bilan'],['BBC Learning English Podcasts','https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak','B1–C1 · iboralar va so\'zlashuv'],['English Learning for Curious Minds','https://www.leonardoenglish.com/podcasts','B2–C1 · qiziqarli mavzular'],['Luke\'s English Podcast','https://teacherluke.co.uk','B2–C1 · uzun suhbatlar, tabiiy tezlik'],['All Ears English','https://www.allearsenglish.com','B1–B2 · kundalik muloqot'],['TED Talks Daily','https://www.ted.com/podcasts/ted-talks-daily','C1 · akademik va g\'oyaviy nutqlar']];
+$('#pl').innerHTML=POD.map(function(p){return '<a class="res" target="_blank" rel="noopener" href="'+p[1]+'"><b>🎧 '+p[0]+'</b><small>'+p[2]+'</small></a>'}).join('');
+function words(){var w=get('words',[]);$('#wl').innerHTML=w.length?w.map(function(x,i){return '<li><b>'+x[0].replace(/</g,'&lt;')+'</b> — '+x[1].replace(/</g,'&lt;')+' <button class="pill" data-i="'+i+'" style="float:right;padding:2px 10px">×</button></li>'}).join(''):'<li style="color:var(--mut)">Hali so\'z yo\'q. Podcastdan eshitgan birinchi so\'zingizni yozing.</li>';
+$$('#wl .pill').forEach(function(b){b.onclick=function(){var w=get('words',[]);w.splice(+b.dataset.i,1);set('words',w);words()}})}
+$('#wAdd').onclick=function(){var a=$('#w1').value.trim(),b=$('#w2').value.trim();if(!a)return;var w=get('words',[]);w.unshift([a,b]);set('words',w);$('#w1').value=$('#w2').value='';words()};
+
+/* TYPING */
+var TX=['Education is the most powerful tool for changing the world, and every student deserves access to it. Reading widely, listening carefully and practising every day will help you improve faster than you expect.','Some people believe that technology has made our lives easier, while others argue that it has created new problems. In my opinion, both views have merit, but the benefits clearly outweigh the drawbacks.','The graph illustrates how the number of international students changed over a ten year period. Overall, there was a steady increase, although the rate of growth slowed in the final years.'];
+var tx,ti=0,t0=0,tm=null,fin=false;
+function tnew(){clearInterval(tm);tx=TX[ti++%TX.length];t0=0;fin=false;$('#ti').value='';$('#ti').disabled=false;$('#tT').textContent=60;$('#tW').textContent=0;$('#tA').textContent='100%';trender('')}
+function trender(v){$('#tt').innerHTML=tx.split('').map(function(c,i){var k=i<v.length?(v[i]===c?'c':'w'):(i===v.length?'n':'');return '<span class="'+k+'">'+(c===' '&&k==='w'?'·':c)+'</span>'}).join('')}
+function tcalc(){var v=$('#ti').value,ok=0;for(var i=0;i<v.length;i++)if(v[i]===tx[i])ok++;var el=Math.max(1,(Date.now()-t0)/1000);$('#tW').textContent=Math.round(ok/5/(el/60));$('#tA').textContent=(v.length?Math.round(ok/v.length*100):100)+'%'}
+function tend(){clearInterval(tm);fin=true;$('#ti').disabled=true;tcalc();var w=+$('#tW').textContent;if(w>get('best',0)){set('best',w);stats()}}
+$('#ti').oninput=function(){if(fin)return;var v=this.value;if(!t0){t0=Date.now();tm=setInterval(function(){var r=60-Math.floor((Date.now()-t0)/1000);$('#tT').textContent=Math.max(0,r);tcalc();if(r<=0)tend()},250)}
+trender(v);tcalc();if(v.length>=tx.length)tend()};
+$('#ti').onpaste=function(e){e.preventDefault()};$('#tNew').onclick=tnew;
+
+mat();hw();words();tnew();road();stats();
+})();
+</script>
+</body>
+</html>
